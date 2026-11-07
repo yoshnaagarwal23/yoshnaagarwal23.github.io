@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" class="js-pending">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yoshna Agarwal | I build practical AI</title>
+  <meta name="description" content="Yoshna Agarwal is a CS junior at the University of Georgia building practical AI. Projects in ML, MLOps and LLM systems. Open to AI/ML engineer, MLOps and forward-deployed roles.">
+  <meta name="theme-color" content="#1B1D36">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Open Graph (update og:url once the site is live) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Yoshna Agarwal | I build practical AI">
+  <meta property="og:description" content="CS junior at UGA building practical AI: ML, MLOps and LLM systems.">
+  <meta property="og:url" content="https://your-username.github.io/">
+  <meta property="og:site_name" content="Yoshna Agarwal">
+  <!-- Optional: add a 1200x630 PNG at assets/og-image.png, then uncomment:
+  <meta property="og:image" content="https://your-username.github.io/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  -->
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Self-hosted Google Fonts (Latin subset), preloaded so text doesn't shift -->
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="modulepreload" href="js/data.js">
+  <script type="module" src="js/main.js"></script>
+  <noscript><style>.js-pending main { visibility: visible; animation: none; }</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <nav class="container nav__inner" aria-label="Primary">
+      <a class="nav__brand" href="#top">YA<span class="visually-hidden"> (Yoshna Agarwal), back to top</span></a>
+      <ul class="nav__links">
+        <li><a href="#projects">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- 1. Hero -->
+    <section class="hero container" id="top" aria-labelledby="hero-name">
+      <p class="hero__eyebrow" data-hero="eyebrow"></p>
+      <h1 class="hero__name" id="hero-name" data-hero="name">Yoshna Agarwal</h1>
+      <p class="hero__tagline" data-hero="tagline"></p>
+      <p class="hero__intro" data-hero="intro"></p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#projects">See my work</a>
+        <a class="btn btn--ghost" href="#contact">Contact</a>
+      </div>
+      <noscript>
+        <p class="hero__intro">This site uses JavaScript to load its content. You can still reach me through the links in my resume.</p>
+      </noscript>
+    </section>
+
+    <!-- 2. Projects -->
+    <section class="section container" id="projects" aria-labelledby="projects-title">
+      <header class="section__head">
+        <span class="section__num" aria-hidden="true">01</span>
+        <h2 class="section__title" id="projects-title">Projects</h2>
+      </header>
+      <ul class="projects" id="project-list"></ul>
+    </section>
+
+    <!-- 3. Experience -->
+    <section class="section container" id="experience" aria-labelledby="experience-title">
+      <header class="section__head">
+        <span class="section__num" aria-hidden="true">02</span>
+        <h2 class="section__title" id="experience-title">Experience &amp; Leadership</h2>
+      </header>
+      <ol class="timeline" id="experience-list"></ol>
+    </section>
+
+    <!-- 4. About -->
+    <section class="section container" id="about" aria-labelledby="about-title">
+      <header class="section__head">
+        <span class="section__num" aria-hidden="true">03</span>
+        <h2 class="section__title" id="about-title">About</h2>
+      </header>
+      <div class="about">
+        <div class="about__body" id="about-body"></div>
+        <aside class="edu" id="education" aria-labelledby="edu-title"></aside>
+      </div>
+    </section>
+
+    <!-- 5. Contact -->
+    <section class="section container" id="contact" aria-labelledby="contact-title">
+      <header class="section__head">
+        <span class="section__num" aria-hidden="true">04</span>
+        <h2 class="section__title" id="contact-title">Contact</h2>
+      </header>
+      <p class="contact__blurb" id="contact-blurb"></p>
+      <ul class="contact" id="contact-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>&copy; <span id="year">2026</span> Yoshna Agarwal. Hand-built with HTML, CSS and a little JS.</p>
+  </footer>
+</body>
+</html>

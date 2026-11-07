@@ -1,0 +1,39 @@
+#!/bin/sh
+# Before any push, checks every outgoing commit for Claude trailers or a
+# non-Yoshna author/committer. Same check as reading `git log` by hand.
+# Activate with: git config core.hooksPath .githooks
+
+PATTERN='co-authored-by|claude-session|generated with \[?claude code|noreply@anthropic\.com'
+ZERO=0000000000000000000000000000000000000000
+status=0
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$local_sha" in *[!0]*) ;; *) continue ;; esac   # branch delete: nothing to check
+
+  case "$remote_sha" in
+    *[!0]*) range="$remote_sha..$local_sha" ;;
+    *)      range="$local_sha --not --remotes" ;;     # new branch: all unpushed commits
+  esac
+
+  for c in $(git rev-list $range); do
+    short=$(git rev-parse --short "$c")
+    if git log -1 --format='%B' "$c" | grep -Eiq "$PATTERN"; then
+      echo "pre-push hook: $short has an attribution line:" >&2
+      git log -1 --format='%B' "$c" | grep -Ei "$PATTERN" | sed 's/^/    /' >&2
+      status=1
+    fi
+    people=$(git log -1 --format='%an <%ae>%n%cn <%ce>' "$c")
+    if echo "$people" | grep -Eiq 'claude|anthropic'; then
+      echo "pre-push hook: $short has a Claude/Anthropic author or committer:" >&2
+      echo "$people" | sed 's/^/    /' >&2
+      status=1
+    fi
+  done
+done
+
+if [ $status -ne 0 ]; then
+  echo "Push blocked. Fix with: git commit --amend (latest) or git rebase -i (older), then push again." >&2
+else
+  echo "pre-push hook: checked outgoing commits, no Claude trailers or authors found."
+fi
+exit $status

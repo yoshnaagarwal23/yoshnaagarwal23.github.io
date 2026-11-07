@@ -1,0 +1,14 @@
+#!/bin/sh
+# Blocks commits whose message credits anyone but Yoshna (e.g. Claude trailers).
+# Activate with: git config core.hooksPath .githooks
+
+PATTERN='co-authored-by|claude-session|generated with \[?claude code|noreply@anthropic\.com'
+
+# Ignore comment lines git strips anyway (e.g. in the commit template).
+if grep -v '^#' "$1" | grep -Eiq "$PATTERN"; then
+  echo "commit-msg hook: commit blocked." >&2
+  echo "The message contains a co-author / Claude attribution line:" >&2
+  grep -v '^#' "$1" | grep -Ein "$PATTERN" | sed 's/^/  line /' >&2
+  echo "Remove it and commit again. Yoshna must be the only contributor." >&2
+  exit 1
+fi

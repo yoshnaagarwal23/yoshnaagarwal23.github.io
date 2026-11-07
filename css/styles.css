@@ -1,0 +1,782 @@
+/* ==========================================================================
+   Tokens
+   ========================================================================== */
+:root {
+  /* Colors */
+  --bg: #1b1d36;            /* Dark Knight: page background */
+  --surface: #1b365d;       /* Deep Navy: cards, nav */
+  --border: #47565a;        /* Asagi Koi: borders, dividers, tag fills (never text) */
+  --text: #f2ede6;          /* cream: headings + body */
+  --muted: #a9b1c2;         /* secondary text */
+  --accent: #a8714e;        /* Drum Solo: dots, large headings, hover borders */
+  --accent-strong: #89532f; /* Deep Teak: primary button fill (never text) */
+  --accent-text: #c98e66;   /* small links/labels; use on --bg only (4.4:1 on --surface) */
+
+  /* Type */
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* 4px spacing scale */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-24: 96px;
+
+  /* Layout */
+  --max-width: 880px;
+  --gutter: var(--s-6);
+  --radius: 12px;
+  --pill: 999px;
+  --nav-height: 60px;
+
+  /* Motion */
+  --ease: 180ms ease;
+}
+
+/* ==========================================================================
+   Fonts (self-hosted variable fonts, Latin subset, from Google Fonts)
+   "optional" + preload = no layout shift from font swapping.
+   ========================================================================== */
+@font-face {
+  font-family: "Space Grotesk";
+  font-weight: 300 700;
+  font-display: optional;
+  src: url("../assets/fonts/space-grotesk-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-weight: 100 900;
+  font-display: optional;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 100 800;
+  font-display: optional;
+  src: url("../assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+/* Hide content until main.js has rendered data.js (prevents layout shift).
+   Safety net: it reveals itself after 1.5s even if the script fails. */
+.js-pending main {
+  visibility: hidden;
+  animation: reveal 0s 1.5s forwards;
+}
+
+@keyframes reveal {
+  to {
+    visibility: visible;
+  }
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: var(--accent-text);
+  text-underline-offset: 3px;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--max-width) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: var(--s-2);
+  left: var(--s-2);
+  z-index: 100;
+  padding: var(--s-2) var(--s-4);
+  background: var(--accent-strong);
+  color: var(--text);
+  border-radius: var(--pill);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--s-3) var(--s-6);
+  border: 1px solid transparent;
+  border-radius: var(--pill);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color var(--ease), box-shadow var(--ease), background-color var(--ease);
+}
+
+/* Cream on Deep Teak = 5.4:1 */
+.btn--primary {
+  background: var(--accent-strong);
+  color: var(--text);
+}
+
+.btn--primary:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(168 113 78 / 0.25);
+}
+
+.btn--ghost {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn--ghost:hover {
+  border-color: var(--accent);
+}
+
+/* ==========================================================================
+   Nav
+   ========================================================================== */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  height: var(--nav-height);
+}
+
+.nav__brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.nav__brand::after {
+  content: ".";
+  color: var(--accent);
+}
+
+.nav__links {
+  display: flex;
+  gap: var(--s-6);
+  list-style: none;
+}
+
+.nav__links a {
+  position: relative;
+  display: block;
+  padding-block: var(--s-2);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color var(--ease);
+}
+
+.nav__links a:hover,
+.nav__links a.is-active {
+  color: var(--text);
+}
+
+.nav__links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity var(--ease);
+}
+
+.nav__links a.is-active::after {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero {
+  position: relative;
+  padding-block: var(--s-24) var(--s-16);
+  scroll-margin-top: var(--nav-height);
+}
+
+/* Faint dot grid, fades out to the right/bottom */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgb(71 86 90 / 0.55) 1px, transparent 1px);
+  background-size: 20px 20px;
+  -webkit-mask-image: linear-gradient(135deg, #000 10%, transparent 65%);
+  mask-image: linear-gradient(135deg, #000 10%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--accent-text);
+  margin-bottom: var(--s-5);
+}
+
+.hero__eyebrow::before {
+  content: "> ";
+}
+
+.hero__name {
+  font-size: clamp(2.75rem, 8vw, 4.75rem);
+  font-weight: 700;
+}
+
+.hero__tagline {
+  margin-top: var(--s-3);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  line-height: 1.2;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+
+.hero__intro {
+  margin-top: var(--s-6);
+  max-width: 58ch;
+  font-size: 1.0625rem;
+  color: var(--muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-8);
+}
+
+/* ==========================================================================
+   Section scaffolding
+   ========================================================================== */
+.section {
+  padding-block: var(--s-16);
+  scroll-margin-top: var(--nav-height);
+}
+
+.section__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  margin-bottom: var(--s-8);
+}
+
+.section__num {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--accent-text);
+}
+
+.section__title {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+}
+
+/* Rule that runs from the title to the edge */
+.section__head::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  align-self: center;
+}
+
+/* ==========================================================================
+   Projects
+   (text on --surface is cream or muted only; accent-text is too low there)
+   ========================================================================== */
+.projects {
+  display: grid;
+  gap: var(--s-4);
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-6);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color var(--ease);
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--accent);
+}
+
+.card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+}
+
+.card__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.card__summary {
+  color: var(--muted);
+  max-width: 72ch;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--pill);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.badge__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgb(168 113 78 / 0.25);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  list-style: none;
+  margin-top: var(--s-1);
+}
+
+/* Cream on Asagi Koi = 6.6:1 */
+.tag {
+  padding: var(--s-1) var(--s-3);
+  background: var(--border);
+  border-radius: var(--pill);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text);
+}
+
+.card__links {
+  display: flex;
+  gap: var(--s-4);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.card__links a {
+  color: var(--text);
+}
+
+.card__links a:hover {
+  text-decoration-color: var(--accent);
+}
+
+/* ==========================================================================
+   Experience
+   ========================================================================== */
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.role {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  gap: var(--s-6);
+  padding-block: var(--s-6);
+  border-top: 1px solid var(--border);
+}
+
+.role:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.role__date {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--accent-text);
+  padding-top: var(--s-1);
+}
+
+.role__title {
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.role__org {
+  display: block;
+  margin-top: var(--s-1);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text);
+}
+
+.role__note {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.role__points {
+  margin-top: var(--s-3);
+  list-style: none;
+  display: grid;
+  gap: var(--s-2);
+  color: var(--muted);
+}
+
+.role__points li {
+  position: relative;
+  padding-left: var(--s-5);
+}
+
+.role__points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 8px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* ==========================================================================
+   About + education sidebar
+   ========================================================================== */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 272px;
+  gap: var(--s-10);
+  align-items: start;
+}
+
+.about__body {
+  display: grid;
+  gap: var(--s-4);
+  font-size: 1.0625rem;
+}
+
+.about__heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  margin-bottom: var(--s-2);
+}
+
+.edu {
+  padding: var(--s-6);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.edu__label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.edu__school {
+  margin-top: var(--s-3);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.edu__degree {
+  color: var(--muted);
+}
+
+.edu__list {
+  margin: var(--s-4) 0 0;
+}
+
+.edu__list div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding-block: var(--s-2);
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+
+.edu__list dt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding-top: 2px;
+}
+
+.edu__list dd {
+  margin: 0;
+  text-align: right;
+}
+
+/* ==========================================================================
+   Contact
+   ========================================================================== */
+.contact__blurb {
+  max-width: 52ch;
+  margin-bottom: var(--s-6);
+  font-size: 1.0625rem;
+  color: var(--muted);
+}
+
+.contact {
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.contact__link {
+  display: grid;
+  grid-template-columns: 112px 1fr auto;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-2);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color var(--ease), color var(--ease);
+}
+
+.contact__label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact__value {
+  overflow-wrap: anywhere;
+}
+
+.contact__arrow {
+  color: var(--muted);
+  transition: color var(--ease), transform var(--ease);
+}
+
+.contact__link:hover {
+  border-bottom-color: var(--accent);
+}
+
+.contact__link:hover .contact__value,
+.contact__link:hover .contact__arrow {
+  color: var(--accent-text);
+}
+
+.contact__link:hover .contact__arrow {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+  padding-block: var(--s-10);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 720px) {
+  .about {
+    grid-template-columns: 1fr;
+    gap: var(--s-8);
+  }
+
+  .role {
+    grid-template-columns: 1fr;
+    gap: var(--s-2);
+  }
+
+  .hero {
+    padding-block: var(--s-16) var(--s-12);
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --gutter: var(--s-4);
+    --nav-height: 56px;
+  }
+
+  .nav__links {
+    gap: var(--s-4);
+  }
+
+  .nav__links a {
+    font-size: 0.75rem;
+  }
+
+  .section {
+    padding-block: var(--s-12);
+  }
+
+  .card,
+  .edu {
+    padding: var(--s-5);
+  }
+
+  .hero__actions .btn {
+    flex: 1 1 140px;
+  }
+
+  .contact__link {
+    grid-template-columns: 1fr auto;
+    gap: var(--s-1) var(--s-4);
+  }
+
+  .contact__label {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 360px) {
+  .nav__links {
+    gap: var(--s-3);
+  }
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+
+  .contact__link:hover .contact__arrow {
+    transform: none;
+  }
+}
