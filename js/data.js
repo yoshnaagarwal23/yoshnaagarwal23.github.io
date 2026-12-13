@@ -18,10 +18,19 @@ export const hero = {
 };
 
 // Projects: one full-width card each, shown in this order.
-// status: "Shipped" or "In progress" (shipped gets a solid dot, in progress a hollow one).
+// status: "Shipped", "Built" or "In progress" (shipped/built get a solid dot, in progress a hollow one).
 // Keep each summary to about two lines.
 // repo / demo: optional URLs. Leave as "" to hide the link.
 export const projects = [
+  {
+    title: "Change Guardian",
+    status: "Built",
+    summary:
+      "Built with Mastercard engineers: an agentic AI system that predicts deployment risk, detects incidents and recommends rollbacks for human approval.",
+    tags: ["Python", "scikit-learn", "LLM tool calling", "Streamlit"],
+    repo: "",
+    demo: "",
+  },
   {
     title: "FinScope",
     status: "Shipped",
@@ -37,24 +46,6 @@ export const projects = [
     summary:
       "A music recommender over 81K Spotify tracks. Describe a mood in plain words and get a playlist, saved to PostgreSQL.",
     tags: ["scikit-learn", "Sentence-Transformers", "PostgreSQL", "Streamlit"],
-    repo: "",
-    demo: "",
-  },
-  {
-    title: "TripScout",
-    status: "In progress",
-    summary:
-      "A travel decision engine built on real data and deterministic scoring. The LLM only parses preferences and explains the results.",
-    tags: ["Python", "FastAPI", "Gemini", "AWS"],
-    repo: "",
-    demo: "",
-  },
-  {
-    title: "AI Fraud & Anomaly Detector",
-    status: "In progress",
-    summary:
-      "Real-time fraud detection on Kaggle credit card data, comparing Isolation Forest with XGBoost, plus a live dashboard.",
-    tags: ["XGBoost", "SMOTE", "FastAPI", "React"],
     repo: "",
     demo: "",
   },

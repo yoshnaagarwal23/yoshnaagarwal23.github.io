@@ -30,13 +30,12 @@ Build my personal portfolio website. I'm Yoshna Agarwal, a junior CS student at 
 
 ## Sections
 1. Hero: "Hi, I'm Yoshna Agarwal" (name in Sky), "I build practical AI.", an intro with org names highlighted, "See my work" + "Resume" + "Contact" buttons, a status line, and the framed photo (assets/photo.webp, 4:5, metadata stripped).
-2. Projects: simple stacked cards, one full-width card per project (title, status badge, ~2-line summary, tags). The user chose this twice. No cover graphics, grids, featured case study or "key decision" text: both richer versions were rejected as cramped/messy (Dec 2026). Status is "Shipped" or "In progress".
+2. Projects: simple stacked cards, one full-width card per project (title, status badge, ~2-line summary, tags). The user chose this twice. No cover graphics, grids, featured case study or "key decision" text: both richer versions were rejected as cramped/messy (Dec 2026). Status is "Shipped", "Built" or "In progress".
+   - Change Guardian (Built, listed first): agentic AI system built with Mastercard engineers (capstone); simulated telemetry + code-change data to predict deployment risk, detect incidents and recommend rollbacks with human approval; LLM tools link metric anomalies to code changes and cite playbooks. Python, scikit-learn, LLM tool calling, Streamlit.
    - FinScope (Shipped): public tool-using AI agent for cited stock research briefings; fine-tuned DistilBERT 0.845 macro-F1, beat a general LLM baseline 0.839 vs 0.760, 4.8/5 faithfulness.
-   - TripScout (In progress): travel decision engine; real data + deterministic scoring, with an LLM that only parses preferences and explains results.
    - Moodify (Shipped): mood-to-playlist recommender over 81K Spotify tracks; sentence embeddings + cosine similarity, PostgreSQL.
-   - AI Fraud & Anomaly Detector (In progress): Isolation Forest vs XGBoost + SMOTE on Kaggle credit card data, live dashboard.
    - Prompt-Injection Guard (In progress): detects and blocks prompt-injection attacks on financial chatbots.
-   - stress-notify was dropped (Dec 2026). Don't add it back.
+   - Dropped (Dec 2026), don't add back: stress-notify, TripScout, AI Fraud & Anomaly Detector (not actively working on them).
 3. Skills: three groups from the resume (Languages, AI / ML, Backend & tools).
 4. Experience as a simple timeline (user's choice, Dec 2026): date on the left; role, org and a 1-2 sentence summary on the right; thin lines between rows; no tags, boxes or type labels; a role can have one 16:9 photo with a caption under its summary (Mastercard has assets/mastercard-team.webp) (source of truth: assets/resume.pdf): Mastercard FinTech capstone (Change Guardian, project lead, GRC), VIPR satellite research, Georgia Tech ML intern, Kappa Theta Pi VP of Internal Affairs (incl. self-hosted Mailcow on Proxmox), UGA Hacks sponsorship.
 5. About: "Always sidequesting." I learn by building from scratch. Outside school: pickleball, travel, reading, friends. Add an education sidebar.

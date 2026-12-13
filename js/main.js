@@ -16,7 +16,7 @@ const tagList = (tags = [], label = "Tech used") =>
     : "";
 
 const badge = (status) => {
-  const shipped = /shipped|live|done/i.test(status);
+  const shipped = /shipped|built|live|done/i.test(status);
   return `<span class="badge${shipped ? " badge--shipped" : ""}"><span class="badge__dot" aria-hidden="true"></span>${esc(status)}</span>`;
 };
 
