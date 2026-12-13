@@ -1,4 +1,4 @@
-Build my personal portfolio website. I'm Yoshna Agarwal, a junior CS student at the University of Georgia (AI emphasis, General Business minor, GPA 3.90, graduating May 2027), targeting AI/ML engineer, MLOps and forward-deployed engineer roles.
+Build my personal portfolio website. I'm Yoshna Agarwal, a junior CS student at the University of Georgia (AI emphasis, General Business minor, GPA 3.89, graduating May 2027), targeting AI/ML engineer, MLOps and forward-deployed engineer roles.
 
 ## Git & GitHub (strict)
 - I must be the ONLY contributor on GitHub. Never add Co-Authored-By, Claude-Session, or "Generated with Claude Code" lines to commits or PRs.
@@ -10,41 +10,43 @@ Build my personal portfolio website. I'm Yoshna Agarwal, a junior CS student at 
 - Files: index.html, css/styles.css, js/data.js (ALL editable content), js/main.js (renders data.js), assets/, favicon.svg, README.md.
 - Deploy on GitHub Pages (repo: <github-username>.github.io).
 
-## Colors (CSS variables)
-- --bg: #1B1D36 (Dark Knight) for the page background
-- --surface: #1B365D (Deep Navy) for cards and the nav
-- --border: #47565A (Asagi Koi) for borders, dividers and tag backgrounds
-- --text: #F2EDE6 (cream) for headings and body
-- --muted: #A9B1C2 for secondary text
-- --accent: #A8714E (Drum Solo) for status dots, large headings and hover borders
-- --accent-strong: #89532F (Deep Teak) as the primary button fill with cream text
-- --accent-text: #C98E66 for small links and labels
-- Rules: never use Deep Teak or Asagi Koi as text on the dark background. Keep the browns to ~10% of the page.
-- --accent-text is only 4.4:1 on --surface, so use it on --bg only; text on cards stays cream or muted.
+## Colors (CSS variables): "Midnight"
+- --bg: #0D1624 (Midnight) for the page background
+- --surface: #13203A (Night Navy) for cards and the nav
+- --border: #24324A (Slate) for borders, dividers and tag backgrounds
+- --text: #E9EEF5 (ice white) for headings and body
+- --muted: #9AA8BD for secondary text
+- --accent: #6EA8FF (Sky) for status dots, large headings, links and the primary button fill
+- --accent-hover: #8FBBFF for the primary button hover
+- --on-accent: #0D1624 for text on Sky fills (7.5:1)
+- --accent-text: #6EA8FF for small links and labels (7.5:1 on --bg, 6.7:1 on --surface)
+- Rules: no browns or warm accents. Never use Slate as text. Keep Sky to ~10% of the page so it stays an accent.
 
 ## Design
 - Fonts: Space Grotesk (headings), Inter (body), JetBrains Mono (labels/tags). Self-hosted in assets/fonts/ (Latin subset, variable woff2) and preloaded with font-display: optional.
-- 4px spacing scale, 880px max width, 12px card radius, pill buttons/badges.
+- 4px spacing scale, 1120px max width, 12px card radius, pill buttons/badges.
+- Style references the user likes: jyotils-portfolio.vercel.app/engineering and ryanmajd.com (big friendly hero with framed photo, Skills section, big contact block). Take ideas, never copy.
 - Hover effects only (150-200ms); respect prefers-reduced-motion. It shouldn't look like a template.
 
 ## Sections
-1. Hero: name, "I build practical AI.", a 1-2 sentence intro, and "See my work" + "Contact" buttons.
-2. Projects (cards with title, 2-line summary, tags, status badge). ALL are "In progress":
-   - stress-notify: wearable stress estimation (WESAD) + a contextual bandit that decides whether to deliver, delay or batch notifications. PyTorch, XGBoost, FastAPI, Docker.
-   - TripScout: travel decision engine; real data + deterministic scoring, with an LLM that only parses preferences and explains results. Python, FastAPI, Gemini, multi-agent, AWS.
-   - AI Fraud & Anomaly Detector: real-time fraud detection on Kaggle credit card data, Isolation Forest vs XGBoost, live dashboard. XGBoost, SMOTE, FastAPI, React.
-   - Prompt-Injection Guard: detects and blocks prompt-injection attacks on financial chatbots. LLMs, ML, security.
-3. Experience:
-   - Project Lead, FinTech Capstone with Mastercard (Fall 2026): leading a 5-person market analysis of AI in financial-services operations; I own Governance, Risk & Compliance.
-   - VP of Internal Affairs, Kappa Theta Pi Georgia (UGA's first co-ed tech fraternity): board operations, cabinet accountability, conflict resolution; building the chapter's self-hosted email (Mailcow on Proxmox).
-4. About: "Always sidequesting." I learn by building from scratch. Outside school: pickleball, travel, reading, friends. Add an education sidebar.
-5. Contact: email, LinkedIn, GitHub, resume PDF (placeholders I can swap).
+1. Hero: "Hi, I'm Yoshna Agarwal" (name in Sky), "I build practical AI.", an intro with org names highlighted, "See my work" + "Resume" + "Contact" buttons, a status line, and the framed photo (assets/photo.webp, 4:5, metadata stripped).
+2. Projects: simple stacked cards, one full-width card per project (title, status badge, ~2-line summary, tags). The user chose this twice. No cover graphics, grids, featured case study or "key decision" text: both richer versions were rejected as cramped/messy (Dec 2026). Status is "Shipped" or "In progress".
+   - FinScope (Shipped): public tool-using AI agent for cited stock research briefings; fine-tuned DistilBERT 0.845 macro-F1, beat a general LLM baseline 0.839 vs 0.760, 4.8/5 faithfulness.
+   - TripScout (In progress): travel decision engine; real data + deterministic scoring, with an LLM that only parses preferences and explains results.
+   - Moodify (Shipped): mood-to-playlist recommender over 81K Spotify tracks; sentence embeddings + cosine similarity, PostgreSQL.
+   - AI Fraud & Anomaly Detector (In progress): Isolation Forest vs XGBoost + SMOTE on Kaggle credit card data, live dashboard.
+   - Prompt-Injection Guard (In progress): detects and blocks prompt-injection attacks on financial chatbots.
+   - stress-notify was dropped (Dec 2026). Don't add it back.
+3. Skills: three groups from the resume (Languages, AI / ML, Backend & tools).
+4. Experience as a simple timeline (user's choice, Dec 2026): date on the left; role, org and a 1-2 sentence summary on the right; thin lines between rows; no tags, boxes or type labels; a role can have one 16:9 photo with a caption under its summary (Mastercard has assets/mastercard-team.webp) (source of truth: assets/resume.pdf): Mastercard FinTech capstone (Change Guardian, project lead, GRC), VIPR satellite research, Georgia Tech ML intern, Kappa Theta Pi VP of Internal Affairs (incl. self-hosted Mailcow on Proxmox), UGA Hacks sponsorship.
+5. About: "Always sidequesting." I learn by building from scratch. Outside school: pickleball, travel, reading, friends. Add an education sidebar.
+6. Contact: big "Get in touch"; two emails shown large with a Copy button each (Personal agarwalyoshna@gmail.com first, since the UGA address ends after graduation; School ya56890@uga.edu); then Email me (uses the first email) / GitHub / LinkedIn / Resume buttons.
 
 ## Quality bar
 - Semantic HTML, a skip link, a visible focus ring, alt text, and 4.5:1+ contrast for body text.
 - Lighthouse 95+ in every category; page under 300KB (not counting the resume).
 - Sticky nav that highlights the current section; responsive at 720px and 600px.
-- Meta description, Open Graph tags, and a "YA" favicon in Drum Solo on Dark Knight.
+- Meta description, Open Graph tags, and a "YA" favicon in Sky on Midnight.
 - main is hidden (html.js-pending) until main.js renders data.js, with a 1.5s CSS fallback reveal. Keep this to hold CLS at 0.
 
 ## How to work
