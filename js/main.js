@@ -98,8 +98,22 @@ $("#experience-list").innerHTML = experience
   .join("");
 
 // 5. About + education --------------------------------------------------------
+$("#about-title").textContent = about.heading;
+
+// The wandering line: solid for ground covered, dashed for what's next.
+$("#about-path").innerHTML = `
+  <svg class="path__art" viewBox="0 0 1120 160" fill="none" aria-hidden="true">
+    <path d="M8 130C72 130 88 24 150 24C204 24 204 100 160 100C118 100 128 42 190 50C244 57 236 130 288 130"/>
+    <path d="M288 130C340 130 338 152 388 146C452 138 426 36 480 36C532 36 516 130 568 130"/>
+    <path class="path__next" d="M568 130C628 130 636 18 700 20C760 22 752 96 708 92C668 88 680 32 742 42C800 52 792 130 848 130"/>
+    <circle cx="8" cy="130" r="7"/><circle cx="288" cy="130" r="7"/><circle cx="568" cy="130" r="7"/>
+    <circle class="path__open" cx="848" cy="130" r="6"/>
+  </svg>
+  <ol class="path">
+    ${about.path.map((s) => `<li class="path__stop"><span class="path__title">${esc(s.title)}</span><span class="path__detail">${esc(s.detail)}</span></li>`).join("")}
+  </ol>`;
+
 $("#about-body").innerHTML = `
-  <p class="about__heading">${esc(about.heading)}</p>
   ${about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}`;
 
 $("#education").innerHTML = `

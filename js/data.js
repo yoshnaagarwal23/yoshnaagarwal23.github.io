@@ -132,6 +132,14 @@ export const experience = [
 
 export const about = {
   heading: "Always sidequesting.",
+  // The drawn path under the heading. The drawing has room for exactly four stops;
+  // the last one is shown as a hollow dot (what's next).
+  path: [
+    { title: "Robot path-planning", detail: "Georgia Tech" },
+    { title: "Satellite imagery", detail: "VIPR at UGA" },
+    { title: "LLM agents", detail: "Capstone with Mastercard" },
+    { title: "What's next", detail: "Graduating May 2027" },
+  ],
   paragraphs: [
     "I learn by building things from scratch. If I want to understand a tool, I make a small version of it, break it, and rebuild it until it makes sense.",
     "That habit has taken me from robot path-planning to satellite imagery to LLM agents. The thread is the same: get it working on real data, measure it honestly, then ship it.",
