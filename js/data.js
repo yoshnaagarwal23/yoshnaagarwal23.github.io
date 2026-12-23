@@ -4,16 +4,17 @@
 // (Page <title>, meta description and Open Graph tags are in index.html <head>.)
 // =============================================================================
 
-// In `intro`, wrap a name in [square brackets] to highlight it in white.
+// In `intro`, wrap a name in [square brackets] to highlight it.
 export const hero = {
   name: "Yoshna Agarwal",
   tagline: "I build practical AI.",
   intro:
-    "CS junior at [the University of Georgia] with an AI emphasis. Project lead on the [Mastercard] FinTech capstone, " +
-    "researcher with [VIPR], VP of Internal Affairs at [Kappa Theta Pi] and an organizer for [UGA Hacks].",
+    "I'm a CS junior at [the University of Georgia] with a habit of taking on one more project. Right now that means leading a " +
+    "[Mastercard] capstone team, satellite research with [VIPR], helping run [Kappa Theta Pi] and finding sponsors for [UGA Hacks].",
   status: "Open to AI/ML engineer, MLOps & forward-deployed roles · Graduating May 2027",
   // Photo: 4:5 portrait. Keep width/height in index.html in step if you change the ratio.
   photo: "assets/photo.webp",
+  photoNote: "hi, that's me!", // handwritten note under the photo
   photoAlt: "Yoshna Agarwal smiling outdoors on campus, wearing a dark blazer",
 };
 
@@ -88,6 +89,7 @@ export const skills = [
 ];
 
 // Experience: a simple timeline, shown in this order. summary: one or two sentences.
+// note (optional): a short handwritten aside under the summary.
 // image (optional): a 16:9 photo shown under the summary, with imageAlt and an optional caption.
 export const experience = [
   {
@@ -121,6 +123,7 @@ export const experience = [
     org: "Kappa Theta Pi Georgia",
     summary:
       "Oversee seven cabinet leads in a 100+ member chapter; launched an accountability system that raised committee productivity 80%. Building the chapter's self-hosted email.",
+    note: "yes, our own mail server. on purpose.",
   },
   {
     date: "May 2026 – Present",
@@ -143,7 +146,14 @@ export const about = {
   paragraphs: [
     "I learn by building things from scratch. If I want to understand a tool, I make a small version of it, break it, and rebuild it until it makes sense.",
     "That habit has taken me from robot path-planning to satellite imagery to LLM agents. The thread is the same: get it working on real data, measure it honestly, then ship it.",
-    "Outside of school you'll find me playing pickleball, traveling, reading or out with friends.",
+  ],
+  // Small drawings under the text. icon: "pickleball", "travel", "reading" or "friends".
+  offClockTitle: "off the clock",
+  offClock: [
+    { icon: "pickleball", label: "Pickleball" },
+    { icon: "travel", label: "Traveling" },
+    { icon: "reading", label: "Reading" },
+    { icon: "friends", label: "Out with friends" },
   ],
 };
 

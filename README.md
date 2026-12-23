@@ -11,7 +11,7 @@ Personal portfolio for Yoshna Agarwal. Plain HTML, CSS and vanilla JS (ES module
 | `js/data.js` | **All editable content**: hero (incl. photo path), projects, skills, experience, about, education, contact |
 | `js/main.js` | Renders `data.js` into the page and highlights the current nav link |
 | `assets/` | `photo.webp` (hero photo, 480×600), `resume.pdf`, and an optional `og-image.png` (1200×630) |
-| `assets/fonts/` | Self-hosted Space Grotesk, Inter, JetBrains Mono (Latin, variable woff2) |
+| `assets/fonts/` | Self-hosted Bricolage Grotesque, Instrument Sans, Covered By Your Grace (Latin, woff2) |
 | `favicon.svg` | "YA" favicon |
 
 ## Updating content
@@ -20,7 +20,9 @@ Open `js/data.js` and edit the text.
 
 - **Projects:** copy one object in the `projects` array and change its fields. Each shows as a full-width card in list order. `status` is `"Shipped"` or `"In progress"` (the badge style follows it). A `repo` or `demo` URL shows a link; leave it as `""` to hide it.
 - **Experience photo:** any role can have `image` (16:9, 960×540 WebP is plenty), `imageAlt` and `caption`.
-- **Hero intro:** wrap a name in `[square brackets]` to highlight it in white.
+- **Hero intro:** wrap a name in `[square brackets]` to highlight it.
+- **Handwritten notes:** `hero.photoNote`, and an optional `note` on any experience role. Keep them short and few.
+- **Off the clock:** `about.offClock`. Icons: `pickleball`, `travel`, `reading`, `friends`.
 - **Sidequest path:** edit the four stops in `about.path`. The last one is drawn as "what's next".
 - **Photo:** replace `assets/photo.webp` with a 4:5 portrait (800×1000 stays sharp on high-density screens). If you rename it, update `hero.photo` in `data.js` and the preload link in `index.html`.
 - **Resume:** replace `assets/resume.pdf`, keeping that exact filename.
@@ -39,12 +41,11 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
-## Color rules ("Midnight")
+## Color rules ("Charcoal & browns")
 
-- `--bg` #0D1624, `--surface` #13203A, `--border` #24324A, `--text` #E9EEF5, `--muted` #9AA8BD, `--accent` #6EA8FF.
-- Sky (`--accent`) passes contrast on both the page and cards (7.5:1 and 6.7:1), so it can be used for small links and labels anywhere. Text on a Sky fill uses `--on-accent`.
-- `--border` (Slate) is never used as text.
-- No browns or warm accents. Keep Sky to about 10% of the page so it stays an accent.
+- The background stays neutral: `--bg` #1D1D1E, `--surface` #282829, `--border` #3D3D3E, `--text` #EEECE9, `--muted` #ADAAA6.
+- `--accent` (Caramel #D29A62) is for the name, large headings, links, handwritten notes and the main button. Text on it uses `--on-accent`.
+- The browns (`--espresso`, `--chestnut`, `--cognac`, `--camel`) fill the project cards, photo frame, sidequest path and contact band. Cards take them in order and repeat after four.
 
 ## Git hooks
 

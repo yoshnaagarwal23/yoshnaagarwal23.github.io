@@ -84,6 +84,7 @@ $("#experience-list").innerHTML = experience
           <h3 class="xp__title">${esc(e.role)}</h3>
           <p class="xp__org">${esc(e.org)}</p>
           <p class="xp__summary">${esc(e.summary)}</p>
+          ${e.note ? `<p class="note xp__note">${esc(e.note)}</p>` : ""}
           ${
             e.image
               ? `<figure class="xp__media">
@@ -108,13 +109,31 @@ $("#about-path").innerHTML = `
     <path class="path__next" d="M568 130C628 130 636 18 700 20C760 22 752 96 708 92C668 88 680 32 742 42C800 52 792 130 848 130"/>
     <circle cx="8" cy="130" r="7"/><circle cx="288" cy="130" r="7"/><circle cx="568" cy="130" r="7"/>
     <circle class="path__open" cx="848" cy="130" r="6"/>
+    <g class="path__ball" transform="translate(1010 84) rotate(-14)">
+      <circle r="40"/>
+      <path d="M-20 -20h.01M0 -26h.01M20 -20h.01M-27 0h.01M-9 -7h.01M10 -6h.01M27 1h.01M-19 19h.01M0 13h.01M19 20h.01M1 29h.01"/>
+    </g>
+    <path class="path__swoosh" d="M868 122C898 104 922 98 950 98M902 132C924 122 938 118 956 118"/>
   </svg>
   <ol class="path">
     ${about.path.map((s) => `<li class="path__stop"><span class="path__title">${esc(s.title)}</span><span class="path__detail">${esc(s.detail)}</span></li>`).join("")}
   </ol>`;
 
+const doodles = {
+  pickleball: '<circle cx="42" cy="13" r="7"/><path d="M8 32C2 22 8 8 20 8s17 13 9 22c-4 4-8 4-11 4l-7 10-6-4 6-9zM40 11h.01M44 11h.01M42 15h.01"/>',
+  travel: '<path d="M4 23L45 6L32 42L21 29zM45 6L21 29V41L27 35"/>',
+  reading: '<path d="M25 13C19 8 11 8 4 10V39C11 37 19 37 25 42C31 37 39 37 46 39V10C39 8 31 8 25 13ZM25 13V42M10 18c4-1 7 0 10 2M10 26c4-1 7 0 10 2M40 18c-4-1-7 0-10 2"/>',
+  friends: '<circle cx="16" cy="15" r="8"/><circle cx="36" cy="18" r="7"/><path d="M3 43C3 32 8 27 16 27s13 5 13 16M31 30c9-3 16 2 16 13M13 17c2 2 4 2 6 0M33 20c2 2 4 2 6 0"/>',
+};
+
 $("#about-body").innerHTML = `
-  ${about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}`;
+  ${about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}
+  <div class="off">
+    <h3 class="note">${esc(about.offClockTitle)}</h3>
+    <ul class="off__list">
+      ${about.offClock.map((o) => `<li><svg viewBox="0 0 50 50" width="56" height="56" fill="none" aria-hidden="true">${doodles[o.icon] ?? ""}</svg>${esc(o.label)}</li>`).join("")}
+    </ul>
+  </div>`;
 
 $("#education").innerHTML = `
   <h3 class="eyebrow" id="edu-title">Education</h3>

@@ -10,26 +10,21 @@ Build my personal portfolio website. I'm Yoshna Agarwal, a junior CS student at 
 - Files: index.html, css/styles.css, js/data.js (ALL editable content), js/main.js (renders data.js), assets/, favicon.svg, README.md.
 - Deploy on GitHub Pages (repo: <github-username>.github.io).
 
-## Colors (CSS variables): "Midnight"
-- --bg: #0D1624 (Midnight) for the page background
-- --surface: #13203A (Night Navy) for cards and the nav
-- --border: #24324A (Slate) for borders, dividers and tag backgrounds
-- --text: #E9EEF5 (ice white) for headings and body
-- --muted: #9AA8BD for secondary text
-- --accent: #6EA8FF (Sky) for status dots, large headings, links and the primary button fill
-- --accent-hover: #8FBBFF for the primary button hover
-- --on-accent: #0D1624 for text on Sky fills (7.5:1)
-- --accent-text: #6EA8FF for small links and labels (7.5:1 on --bg, 6.7:1 on --surface)
-- Rules: no browns or warm accents. Never use Slate as text. Keep Sky to ~10% of the page so it stays an accent.
+## Colors (CSS variables): "Charcoal & browns"
+Chosen Dec 2026, replacing the navy "Midnight" palette. The user doesn't like a white look or an all-brown page: keep the background neutral and let the browns pop.
+- --bg: #1D1D1E (Charcoal) for the page; --surface: #282829 for the nav and secondary buttons; --border: #3D3D3E for borders and dividers, never text
+- --text: #EEECE9 for headings and body; --muted: #ADAAA6 for secondary text
+- --accent / --accent-text: #D29A62 (Caramel) for the name, large headings, links, handwritten notes and the primary button; --accent-hover: #E0B07E; --on-accent: #1D1D1E
+- The browns: --espresso #472A1C, --chestnut #7A3517, --cognac #99532A, --camel #CFA06D, with --cream #FFF5EC text (dark text on camel). Used for project cards (one brown each), the photo frame, the sidequest path and the contact band. The pickleball is the one exception: optic yellow #D3E04A, because in brown it looks like a cookie.
 
 ## Design
-- Fonts: Space Grotesk (headings), Inter (body), JetBrains Mono (labels/tags). Self-hosted in assets/fonts/ (Latin subset, variable woff2) and preloaded with font-display: optional.
+- Fonts: Bricolage Grotesque (headings), Instrument Sans (body, labels, tags), Covered By Your Grace (short handwritten notes only, used sparingly). Self-hosted in assets/fonts/ (Latin subset, variable woff2) and preloaded with font-display: optional.
 - 4px spacing scale, 1120px max width, 12px card radius, pill buttons/badges.
 - Style references the user likes: jyotils-portfolio.vercel.app/engineering and ryanmajd.com (big friendly hero with framed photo, Skills section, big contact block). Take ideas, never copy.
-- Hover effects only (150-200ms); respect prefers-reduced-motion. It shouldn't look like a template.
+- Hover effects only (150-200ms); respect prefers-reduced-motion. It shouldn't look like a template or AI-generated: keep the personal touches (tilted photo, handwritten notes, sidequest path with pickleball, off-the-clock drawings).
 
 ## Sections
-1. Hero: "Hi, I'm Yoshna Agarwal" (name in Sky), "I build practical AI.", an intro with org names highlighted, "See my work" + "Resume" + "Contact" buttons, a status line, and the framed photo (assets/photo.webp, 4:5, metadata stripped).
+1. Hero: "Hi, I'm Yoshna Agarwal" (name in Caramel), "I build practical AI.", an intro with org names highlighted, "See my work" + "Resume" + "Contact" buttons, a status line, and the framed photo (assets/photo.webp, 4:5, metadata stripped).
 2. Projects: simple stacked cards, one full-width card per project (title, status badge, ~2-line summary, tags). The user chose this twice. No cover graphics, grids, featured case study or "key decision" text: both richer versions were rejected as cramped/messy (Dec 2026). Status is "Shipped", "Built" or "In progress".
    - Change Guardian (Built, listed first): agentic AI system built with Mastercard engineers (capstone); simulated telemetry + code-change data to predict deployment risk, detect incidents and recommend rollbacks with human approval; LLM tools link metric anomalies to code changes and cite playbooks. Python, scikit-learn, LLM tool calling, Streamlit.
    - FinScope (Shipped): public tool-using AI agent for cited stock research briefings; fine-tuned DistilBERT 0.845 macro-F1, beat a general LLM baseline 0.839 vs 0.760, 4.8/5 faithfulness.
@@ -45,7 +40,7 @@ Build my personal portfolio website. I'm Yoshna Agarwal, a junior CS student at 
 - Semantic HTML, a skip link, a visible focus ring, alt text, and 4.5:1+ contrast for body text.
 - Lighthouse 95+ in every category; page under 300KB (not counting the resume).
 - Sticky nav that highlights the current section; responsive at 720px and 600px.
-- Meta description, Open Graph tags, and a "YA" favicon in Sky on Midnight.
+- Meta description, Open Graph tags, and a "YA" favicon in Caramel on Charcoal.
 - main is hidden (html.js-pending) until main.js renders data.js, with a 1.5s CSS fallback reveal. Keep this to hold CLS at 0.
 
 ## How to work

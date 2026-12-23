@@ -2,21 +2,28 @@
    Tokens
    ========================================================================== */
 :root {
-  /* Colors: "Midnight" (true blue-black with a sky-blue accent) */
-  --bg: #0d1624;            /* Midnight: page background */
-  --surface: #13203a;       /* Night Navy: cards, nav */
-  --border: #24324a;        /* Slate: borders, dividers, tag fills (never text) */
-  --text: #e9eef5;          /* ice white: headings + body */
-  --muted: #9aa8bd;         /* secondary text */
-  --accent: #6ea8ff;        /* Sky: dots, large headings, links, button fill */
-  --accent-hover: #8fbbff;  /* lighter Sky: primary button hover */
-  --on-accent: #0d1624;     /* text on Sky fills (7.5:1) */
-  --accent-text: #6ea8ff;   /* small links/labels: 7.5:1 on --bg, 6.7:1 on --surface */
+  /* Colors: "Charcoal & browns" (neutral background, brown does the talking) */
+  --bg: #1d1d1e;            /* Charcoal: page background */
+  --surface: #282829;       /* nav, secondary buttons */
+  --border: #3d3d3e;        /* borders, dividers (never text) */
+  --text: #eeece9;          /* headings + body */
+  --muted: #adaaa6;         /* secondary text: 7.3:1 on --bg */
+  --accent: #d29a62;        /* Caramel: name, large headings, links, button fill */
+  --accent-hover: #e0b07e;  /* primary button hover */
+  --on-accent: #1d1d1e;     /* text on Caramel fills (6.8:1) */
+  --accent-text: #d29a62;   /* small links/labels: 6.8:1 on --bg */
+
+  /* The browns: project cards, photo frame, path and contact band */
+  --espresso: #472a1c;
+  --chestnut: #7a3517;
+  --cognac: #99532a;
+  --camel: #cfa06d;
+  --cream: #fff5ec;         /* text on the dark browns */
 
   /* Type */
-  --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand: "Covered By Your Grace", "Bradley Hand", cursive;
 
   /* 4px spacing scale */
   --s-1: 4px;
@@ -45,28 +52,28 @@
 }
 
 /* ==========================================================================
-   Fonts (self-hosted variable fonts, Latin subset, from Google Fonts)
+   Fonts (self-hosted, Latin subset, from Google Fonts)
    "optional" + preload = no layout shift from font swapping.
    ========================================================================== */
 @font-face {
-  font-family: "Space Grotesk";
-  font-weight: 300 700;
+  font-family: "Bricolage Grotesque";
+  font-weight: 400 700;
   font-display: optional;
-  src: url("../assets/fonts/space-grotesk-latin.woff2") format("woff2");
+  src: url("../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Inter";
-  font-weight: 100 900;
+  font-family: "Instrument Sans";
+  font-weight: 400 700;
   font-display: optional;
-  src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+  src: url("../assets/fonts/instrument-sans-latin.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "JetBrains Mono";
-  font-weight: 100 800;
+  font-family: "Covered By Your Grace";
+  font-weight: 400;
   font-display: optional;
-  src: url("../assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  src: url("../assets/fonts/covered-by-your-grace-latin.woff2") format("woff2");
 }
 
 /* ==========================================================================
@@ -176,7 +183,6 @@ svg {
   background: var(--accent);
   color: var(--on-accent);
   border-radius: var(--pill);
-  font-family: var(--font-mono);
   font-size: 0.875rem;
   text-decoration: none;
   transform: translateY(-200%);
@@ -191,10 +197,19 @@ main:focus {
 }
 
 .eyebrow {
-  font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--muted);
+}
+
+/* Handwritten notes: use sparingly */
+.note {
+  font-family: var(--font-hand);
+  font-size: 1.625rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--accent);
 }
 
 .dot {
@@ -226,7 +241,6 @@ main:focus {
   transition: border-color var(--ease), background-color var(--ease);
 }
 
-/* Midnight on Sky = 7.5:1 */
 .btn--primary {
   background: var(--accent);
   color: var(--on-accent);
@@ -252,10 +266,8 @@ main:focus {
   align-items: center;
   gap: var(--s-2);
   padding: var(--s-1) var(--s-3);
-  background: rgb(13 22 36 / 0.85);
-  border: 1px solid var(--border);
+  border: 1px solid currentColor;
   border-radius: var(--pill);
-  font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--text);
   white-space: nowrap;
@@ -265,16 +277,15 @@ main:focus {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--accent);
+  background: currentColor;
 }
 
-/* In progress = hollow ring; Shipped = solid Sky dot */
+/* In progress = hollow ring; Shipped = solid dot */
 .badge:not(.badge--shipped) .badge__dot {
   background: transparent;
-  border: 1.5px solid var(--muted);
+  border: 1.5px solid currentColor;
 }
 
-/* Ice white on Slate = 11:1 */
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -283,9 +294,8 @@ main:focus {
 
 .tag {
   padding: var(--s-1) var(--s-3);
-  background: var(--border);
+  background: var(--tag-bg, var(--border));
   border-radius: var(--pill);
-  font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--text);
 }
@@ -418,16 +428,13 @@ main:focus {
   align-items: center;
   gap: var(--s-3);
   margin-top: var(--s-8);
-  font-family: var(--font-mono);
   font-size: 0.8125rem;
   color: var(--muted);
 }
 
+/* Set down slightly crooked, like a print; it straightens on hover */
 .hero__photo {
-  padding: var(--s-2);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  position: relative;
 }
 
 .hero__photo img {
@@ -435,8 +442,35 @@ main:focus {
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border-radius: calc(var(--radius-lg) - var(--s-2));
+  border: 12px solid var(--cognac);
+  border-radius: var(--radius-lg);
   background: var(--surface);
+  transform: rotate(2.5deg);
+  transition: transform var(--ease);
+}
+
+.hero__photo:hover img {
+  transform: none;
+}
+
+.hero__note {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+  padding-left: var(--s-6);
+  transform: rotate(-3deg);
+}
+
+.hero__note svg {
+  flex: none;
+}
+
+.hero__note path {
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* ==========================================================================
@@ -457,6 +491,12 @@ main:focus {
   letter-spacing: -0.02em;
 }
 
+.section__title .note {
+  display: inline-block;
+  margin-left: var(--s-2);
+  transform: rotate(-2deg);
+}
+
 /* ==========================================================================
    Projects: simple stacked cards, one per row
    ========================================================================== */
@@ -465,20 +505,44 @@ main:focus {
   gap: var(--s-4);
 }
 
+/* Each card is its own brown; the order repeats after four */
 .card {
+  --card-bg: var(--espresso);
+  --tag-bg: rgb(255 255 255 / 0.14);
+  --text: var(--cream);
+  --muted: #f3dfd0;
+  --accent-text: var(--cream);
   display: flex;
   flex-direction: column;
   gap: var(--s-3);
   padding: var(--s-6) var(--s-8);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--card-bg);
+  border: 1px solid transparent;
+  color: var(--text);
   border-radius: var(--radius);
   transition: border-color var(--ease);
 }
 
+.card:nth-child(4n + 2) {
+  --card-bg: var(--chestnut);
+}
+
+.card:nth-child(4n + 3) {
+  --card-bg: var(--cognac);
+  --muted: #fdeee2;
+}
+
+.card:nth-child(4n) {
+  --card-bg: var(--camel);
+  --tag-bg: rgb(34 21 13 / 0.12);
+  --text: #22150d;
+  --muted: #3d281a;
+  --accent-text: #22150d;
+}
+
 .card:hover,
 .card:focus-within {
-  border-color: var(--accent);
+  border-color: var(--text);
 }
 
 .card__top {
@@ -506,7 +570,6 @@ main:focus {
 .card__links {
   display: flex;
   gap: var(--s-5);
-  font-family: var(--font-mono);
   font-size: 0.8125rem;
 }
 
@@ -527,7 +590,6 @@ main:focus {
 
 .skill-group__title {
   padding-top: var(--s-2);
-  font-family: var(--font-mono);
   font-size: 0.8125rem;
   font-weight: 400;
   line-height: 1.5;
@@ -561,7 +623,6 @@ main:focus {
 
 .xp__date {
   padding-top: 4px;
-  font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.5;
   color: var(--muted);
@@ -582,6 +643,12 @@ main:focus {
   max-width: 68ch;
   margin-top: var(--s-3);
   color: var(--muted);
+}
+
+.xp__note {
+  display: inline-block;
+  margin-top: var(--s-3);
+  transform: rotate(-1deg);
 }
 
 .xp__media {
@@ -650,6 +717,10 @@ main:focus {
   stroke-dasharray: 2 9;
 }
 
+.path__art path:nth-of-type(1) {
+  stroke: #b0683a;
+}
+
 .path__art circle {
   fill: var(--accent);
 }
@@ -658,6 +729,24 @@ main:focus {
   fill: var(--bg);
   stroke: var(--muted);
   stroke-width: 2.5;
+}
+
+.path__art circle:nth-of-type(1) {
+  fill: #b0683a;
+}
+
+/* The one non-brown: a real pickleball is optic yellow (in brown it looks like a cookie) */
+.path__art .path__ball circle {
+  fill: #d3e04a;
+}
+
+.path__art .path__ball path {
+  stroke: var(--bg);
+  stroke-width: 9;
+}
+
+.path__art .path__swoosh {
+  stroke: var(--camel);
 }
 
 .path {
@@ -688,6 +777,35 @@ main:focus {
   color: var(--muted);
 }
 
+.off {
+  margin-top: var(--s-5);
+}
+
+.off__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-5) var(--s-10);
+  margin-top: var(--s-4);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.off__list svg {
+  margin-bottom: var(--s-2);
+  stroke: var(--camel);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.off__list li {
+  transition: transform var(--ease);
+}
+
+.off__list li:hover {
+  transform: rotate(-3deg);
+}
+
 .edu__school {
   margin-top: var(--s-2);
   font-family: var(--font-display);
@@ -715,7 +833,6 @@ main:focus {
 
 .edu__list dt {
   flex: none;
-  font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--muted);
   padding-top: 1px;
@@ -728,8 +845,14 @@ main:focus {
 /* ==========================================================================
    Contact
    ========================================================================== */
-/* Full-width Night Navy band behind the centered content */
+/* Full-width espresso band behind the centered content */
 .contact {
+  --surface: var(--espresso);
+  --bg: #361f14;
+  --border: #6b4631;
+  --text: var(--cream);
+  --muted: #e0cfc0;
+  color: var(--text);
   margin-top: var(--s-28);
   padding-block: var(--s-20);
   background: var(--surface);
@@ -770,7 +893,6 @@ main:focus {
 
 .contact__email-label {
   width: 88px;
-  font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--muted);
 }
@@ -798,7 +920,6 @@ main:focus {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--pill);
-  font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--text);
   cursor: pointer;
@@ -825,7 +946,6 @@ main:focus {
   justify-content: space-between;
   gap: var(--s-2) var(--s-6);
   padding-block: var(--s-8);
-  font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--muted);
 }
