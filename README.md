@@ -20,7 +20,7 @@ Open `js/data.js` and edit the text.
 
 - **Projects:** copy one object in the `projects` array and change its fields. Each shows as a full-width card in list order. `status` is `"Shipped"` or `"In progress"` (the badge style follows it). A `repo` or `demo` URL shows a link; leave it as `""` to hide it.
 - **Experience photo:** any role can have `image` (16:9, 960×540 WebP is plenty), `imageAlt` and `caption`.
-- **Hero intro:** wrap a name in `[square brackets]` to highlight it in blue.
+- **Hero intro:** wrap a name in `[square brackets]` to highlight it in white.
 - **Photo:** replace `assets/photo.webp` with a 4:5 portrait (480×600 is plenty). If you rename it, update `hero.photo` in `data.js` and the preload link in `index.html`.
 - **Resume:** replace `assets/resume.pdf`, keeping that exact filename.
 

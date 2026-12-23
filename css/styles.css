@@ -12,7 +12,6 @@
   --accent-hover: #8fbbff;  /* lighter Sky: primary button hover */
   --on-accent: #0d1624;     /* text on Sky fills (7.5:1) */
   --accent-text: #6ea8ff;   /* small links/labels: 7.5:1 on --bg, 6.7:1 on --surface */
-  --accent-glow: rgb(110 168 255 / 0.25);
 
   /* Type */
   --font-display: "Space Grotesk", system-ui, sans-serif;
@@ -42,7 +41,7 @@
   --nav-height: 64px;
 
   /* Motion */
-  --ease: 180ms ease;
+  --ease: 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ==========================================================================
@@ -119,7 +118,6 @@ h3 {
   font-family: var(--font-display);
   line-height: 1.1;
   margin: 0;
-  letter-spacing: -0.02em;
 }
 
 p,
@@ -196,8 +194,6 @@ main:focus {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -207,7 +203,6 @@ main:focus {
   height: 8px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
 /* ==========================================================================
@@ -228,7 +223,7 @@ main:focus {
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: border-color var(--ease), box-shadow var(--ease), background-color var(--ease);
+  transition: border-color var(--ease), background-color var(--ease);
 }
 
 /* Midnight on Sky = 7.5:1 */
@@ -240,7 +235,6 @@ main:focus {
 
 .btn--primary:hover {
   background: var(--accent-hover);
-  box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
 .btn--ghost {
@@ -272,14 +266,12 @@ main:focus {
   height: 8px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
 /* In progress = hollow ring; Shipped = solid Sky dot */
 .badge:not(.badge--shipped) .badge__dot {
   background: transparent;
   border: 1.5px solid var(--muted);
-  box-shadow: none;
 }
 
 /* Ice white on Slate = 11:1 */
@@ -290,7 +282,7 @@ main:focus {
 }
 
 .tag {
-  padding: 2px var(--s-3);
+  padding: var(--s-1) var(--s-3);
   background: var(--border);
   border-radius: var(--pill);
   font-family: var(--font-mono);
@@ -319,11 +311,10 @@ main:focus {
 
 .nav__brand {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.25rem;
   color: var(--text);
   text-decoration: none;
-  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 
@@ -378,18 +369,19 @@ main:focus {
   grid-template-columns: 1fr 320px;
   gap: var(--s-16);
   align-items: center;
-  padding-block: var(--s-28) var(--s-20);
+  padding-block: var(--s-28) 0;
   scroll-margin-top: var(--nav-height);
 }
 
 .hero__title {
   font-size: clamp(2.75rem, 6.5vw, 4.75rem);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.02;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
 }
 
 .hero__name {
+  display: block; /* keeps the full name together on its own line */
   color: var(--accent);
 }
 
@@ -411,7 +403,7 @@ main:focus {
 }
 
 .hl {
-  color: var(--accent-text);
+  color: var(--text);
 }
 
 .hero__actions {
@@ -461,8 +453,8 @@ main:focus {
 
 .section__title {
   font-size: clamp(2.25rem, 4.5vw, 3rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .section__sub {
@@ -505,7 +497,7 @@ main:focus {
 
 .card__title {
   font-size: 1.375rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .card__summary {
@@ -544,8 +536,6 @@ main:focus {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -557,21 +547,8 @@ main:focus {
 }
 
 .skill-group__list li {
-  position: relative;
-  padding-left: var(--s-4);
   font-size: 0.9375rem;
   line-height: 1.35;
-}
-
-.skill-group__list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.45em;
-  width: 6px;
-  height: 6px;
-  border-radius: 2px;
-  background: var(--accent);
 }
 
 /* ==========================================================================
@@ -594,12 +571,12 @@ main:focus {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.5;
-  color: var(--accent-text);
+  color: var(--muted);
 }
 
 .xp__title {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.3;
 }
 
@@ -657,7 +634,7 @@ main:focus {
 .about__heading {
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 3.5vw, 2.25rem);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.02em;
   color: var(--accent);
@@ -674,7 +651,7 @@ main:focus {
   margin-top: var(--s-3);
   font-family: var(--font-display);
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.3;
 }
 
@@ -716,8 +693,8 @@ main:focus {
 
 .contact__title {
   font-size: clamp(2.75rem, 6.5vw, 4.5rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
 .contact__blurb {
@@ -744,8 +721,6 @@ main:focus {
   width: 88px;
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -808,8 +783,6 @@ main:focus {
 
 .footer__name {
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--text);
 }
 
@@ -817,6 +790,11 @@ main:focus {
    Responsive
    ========================================================================== */
 @media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1fr 280px;
+    gap: var(--s-10);
+  }
+
   .skills {
     grid-template-columns: 1fr 1fr;
   }
@@ -843,7 +821,7 @@ main:focus {
   .hero {
     grid-template-columns: 1fr;
     gap: var(--s-8);
-    padding-block: var(--s-16) var(--s-8);
+    padding-block: var(--s-16) 0;
   }
 
   .hero__photo {

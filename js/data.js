@@ -4,7 +4,7 @@
 // (Page <title>, meta description and Open Graph tags are in index.html <head>.)
 // =============================================================================
 
-// In `intro`, wrap a name in [square brackets] to highlight it in blue.
+// In `intro`, wrap a name in [square brackets] to highlight it in white.
 export const hero = {
   name: "Yoshna Agarwal",
   tagline: "I build practical AI.",
@@ -35,7 +35,7 @@ export const projects = [
     title: "FinScope",
     status: "Shipped",
     summary:
-      "A public AI agent that writes cited stock research briefings from live market data. Its fine-tuned sentiment model beats a general LLM baseline.",
+      "A public AI agent that writes cited stock research briefings from live market data. Its fine-tuned sentiment model scores 0.839 macro-F1 vs 0.760 for a general LLM.",
     tags: ["Python", "DistilBERT", "Anthropic API", "Docker"],
     repo: "",
     demo: "",
@@ -99,7 +99,7 @@ export const experience = [
     image: "assets/mastercard-team.webp",
     imageAlt:
       "Yoshna and her capstone team standing in front of a projected title slide that reads AI Implementation Market Analysis, UGA FinTech Capstone × Mastercard Business Operations, Fall 2026.",
-    caption: "Presenting our AI Implementation Market Analysis to Mastercard Business Operations, Fall 2026.",
+    caption: "Presenting our AI Implementation Market Analysis to Mastercard Business Operations, Fall 2026",
   },
   {
     date: "Current",

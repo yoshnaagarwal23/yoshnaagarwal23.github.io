@@ -139,7 +139,7 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
   btn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(btn.dataset.copy);
-      btn.textContent = "Copied!";
+      btn.textContent = "Copied";
       $("#copy-status").textContent = `${btn.dataset.copy} copied`;
     } catch {
       btn.textContent = "Select it"; // clipboard blocked: the address is still on screen to copy by hand
