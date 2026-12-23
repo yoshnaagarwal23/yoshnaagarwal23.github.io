@@ -1,6 +1,7 @@
 // Renders the content from data.js into the page. You shouldn't need to edit
 // this file to update content; change js/data.js instead.
 import { hero, projects, skills, experience, about, education, contact } from "./data.js";
+import { playPath } from "./about.js";
 
 const esc = (s = "") =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -19,6 +20,9 @@ const badge = (status) => {
   const shipped = /shipped|built|live|done/i.test(status);
   return `<span class="badge${shipped ? " badge--shipped" : ""}"><span class="badge__dot" aria-hidden="true"></span>${esc(status)}</span>`;
 };
+
+// "Change Guardian" -> "at-change-guardian", so skills can link to the work they were used in.
+const idFor = (name) => `at-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 
 const external = (href) => /^https?:/.test(href);
 const newTab = (href) => (external(href) ? ' target="_blank" rel="noopener noreferrer"' : "");
@@ -51,7 +55,7 @@ const projectLinks = (p) => {
 $("#project-list").innerHTML = projects
   .map(
     (p) => `
-      <li class="card">
+      <li class="card" id="${idFor(p.title)}">
         <div class="card__top">
           <h3 class="card__title">${esc(p.title)}</h3>
           ${badge(p.status)}
@@ -63,22 +67,51 @@ $("#project-list").innerHTML = projects
   )
   .join("");
 
-// 3. Skills -------------------------------------------------------------------
+// 3. Skills: ones with `used` are buttons that show where they were used ---------
+const places = new Set([...projects.map((p) => p.title), ...experience.map((e) => e.short).filter(Boolean)]);
+const skillItem = (s, id) =>
+  s.used
+    ? `<li><button class="skill" type="button" aria-expanded="false" aria-controls="${id}">${esc(s.name)}</button></li>`
+    : `<li>${esc(s.name ?? s)}</li>`;
+
 $("#skill-list").innerHTML = skills
   .map(
     (g, i) => `
-      <div class="skill-group" aria-labelledby="skill-${i}">
-        <h3 class="skill-group__title" id="skill-${i}">${esc(g.group)}</h3>
-        <ul class="skill-group__list">${g.items.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+      <div class="skill-group">
+        <h3 class="skill-group__title">${esc(g.group)}</h3>
+        <div>
+          <ul class="skill-group__list">${g.items.map((s) => skillItem(s, `used-${i}`)).join("")}</ul>
+          <div class="used" id="used-${i}" aria-live="polite" hidden></div>
+        </div>
       </div>`
   )
   .join("");
+
+const allSkills = skills.flatMap((g) => g.items);
+const skillButtons = [...document.querySelectorAll(".skill")];
+skillButtons.forEach((btn) =>
+  btn.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") === "true";
+    // One answer at a time; clicking the open skill again closes it.
+    skillButtons.forEach((b) => b.setAttribute("aria-expanded", "false"));
+    document.querySelectorAll(".used").forEach((u) => (u.hidden = true));
+    if (open) return;
+    const skill = allSkills.find((s) => s.name === btn.textContent);
+    const panel = document.getElementById(btn.getAttribute("aria-controls"));
+    const links = skill.used.map((u) => (places.has(u) ? `<a href="#${idFor(u)}">${esc(u)}</a>` : `<span>${esc(u)}</span>`));
+    panel.innerHTML = `
+      <p class="used__places"><span class="used__label">${esc(skill.name)}, used in</span> ${links.join("")}</p>
+      ${skill.how ? `<p class="used__how">${esc(skill.how)}</p>` : ""}`;
+    panel.hidden = false;
+    btn.setAttribute("aria-expanded", "true");
+  })
+);
 
 // 4. Experience ---------------------------------------------------------------
 $("#experience-list").innerHTML = experience
   .map(
     (e) => `
-      <li class="xp__row">
+      <li class="xp__row"${e.short ? ` id="${idFor(e.short)}"` : ""}>
         <p class="xp__date">${esc(e.date)}</p>
         <div class="xp__body">
           <h3 class="xp__title">${esc(e.role)}</h3>
@@ -88,7 +121,7 @@ $("#experience-list").innerHTML = experience
           ${
             e.image
               ? `<figure class="xp__media">
-                  <img src="${esc(e.image)}" alt="${esc(e.imageAlt ?? "")}" width="960" height="540" loading="lazy" decoding="async">
+                  <img src="${esc(e.image)}" alt="${esc(e.imageAlt ?? "")}" width="717" height="478" loading="lazy" decoding="async">
                   ${e.caption ? `<figcaption>${esc(e.caption)}</figcaption>` : ""}
                 </figure>`
               : ""
@@ -98,26 +131,47 @@ $("#experience-list").innerHTML = experience
   )
   .join("");
 
-// 5. About + education --------------------------------------------------------
+// 5. About: playable path + sticker pile (behavior lives in js/about.js) --------
 $("#about-title").textContent = about.heading;
+$("#about-lead").textContent = about.lead;
 
-// The wandering line: solid for ground covered, dashed for what's next.
 $("#about-path").innerHTML = `
-  <svg class="path__art" viewBox="0 0 1120 160" fill="none" aria-hidden="true">
-    <path d="M8 130C72 130 88 24 150 24C204 24 204 100 160 100C118 100 128 42 190 50C244 57 236 130 288 130"/>
-    <path d="M288 130C340 130 338 152 388 146C452 138 426 36 480 36C532 36 516 130 568 130"/>
-    <path class="path__next" d="M568 130C628 130 636 18 700 20C760 22 752 96 708 92C668 88 680 32 742 42C800 52 792 130 848 130"/>
-    <circle cx="8" cy="130" r="7"/><circle cx="288" cy="130" r="7"/><circle cx="568" cy="130" r="7"/>
-    <circle class="path__open" cx="848" cy="130" r="6"/>
-    <g class="path__ball" transform="translate(1010 84) rotate(-14)">
-      <circle r="40"/>
-      <path d="M-20 -20h.01M0 -26h.01M20 -20h.01M-27 0h.01M-9 -7h.01M10 -6h.01M27 1h.01M-19 19h.01M0 13h.01M19 20h.01M1 29h.01"/>
-    </g>
-    <path class="path__swoosh" d="M868 122C898 104 922 98 950 98M902 132C924 122 938 118 956 118"/>
-  </svg>
-  <ol class="path">
-    ${about.path.map((s) => `<li class="path__stop"><span class="path__title">${esc(s.title)}</span><span class="path__detail">${esc(s.detail)}</span></li>`).join("")}
-  </ol>`;
+  <div class="quest__track">
+    <svg class="quest__art" fill="none" aria-hidden="true">
+      <path class="quest__line"/>
+      <path class="quest__trail"/>
+      ${about.path.map(() => `<circle class="quest__dot" r="7"/>`).join("")}
+      <g class="quest__ball">
+        <circle class="quest__grab" r="34"/>
+        <g class="quest__spin">
+          <circle r="24"/>
+          <path d="M-12 -12h.01M0 -16h.01M12 -12h.01M-17 0h.01M-6 -4h.01M6 -4h.01M17 1h.01M-12 12h.01M0 8h.01M12 12h.01M0 18h.01"/>
+        </g>
+      </g>
+    </svg>
+    ${about.path
+      .map(
+        (s, i) => `
+      <button class="quest__stop" type="button" aria-pressed="${i === 0}" aria-controls="quest-story">
+        <span class="quest__title">${esc(s.title)}</span>
+        <span class="quest__detail">${esc(s.detail)}</span>
+      </button>`
+      )
+      .join("")}
+    <p class="note quest__hint" aria-hidden="true">${esc(about.pathHint)}</p>
+  </div>
+  <div class="quest__stories" id="quest-story" aria-live="polite">
+    ${about.path
+      .map(
+        (s, i) => `
+      <div class="quest__story${i === 0 ? " is-on" : ""}">
+        <h3 class="quest__story-title">${esc(s.title)}</h3>
+        <p>${esc(s.story)}</p>
+        ${s.link ? `<a href="${esc(s.link.href)}">${esc(s.link.label)}</a>` : ""}
+      </div>`
+      )
+      .join("")}
+  </div>`;
 
 const doodles = {
   pickleball: '<circle cx="42" cy="13" r="7"/><path d="M8 32C2 22 8 8 20 8s17 13 9 22c-4 4-8 4-11 4l-7 10-6-4 6-9zM40 11h.01M44 11h.01M42 15h.01"/>',
@@ -126,22 +180,23 @@ const doodles = {
   friends: '<circle cx="16" cy="15" r="8"/><circle cx="36" cy="18" r="7"/><path d="M3 43C3 32 8 27 16 27s13 5 13 16M31 30c9-3 16 2 16 13M13 17c2 2 4 2 6 0M33 20c2 2 4 2 6 0"/>',
 };
 
-$("#about-body").innerHTML = `
-  ${about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}
-  <div class="off">
-    <h3 class="note">${esc(about.offClockTitle)}</h3>
-    <ul class="off__list">
-      ${about.offClock.map((o) => `<li><svg viewBox="0 0 50 50" width="56" height="56" fill="none" aria-hidden="true">${doodles[o.icon] ?? ""}</svg>${esc(o.label)}</li>`).join("")}
-    </ul>
-  </div>`;
-
-$("#education").innerHTML = `
-  <h3 class="eyebrow" id="edu-title">Education</h3>
-  <p class="edu__school">${esc(education.school)}</p>
-  <p class="edu__degree">${esc(education.degree)}</p>
-  <dl class="edu__list">
-    ${education.details.map((d) => `<div><dt>${esc(d.label)}</dt><dd>${esc(d.value)}</dd></div>`).join("")}
-  </dl>`;
+const facts = education.details.flatMap((d) =>
+  d.value.split(" · ").map((v) => `<span class="sticker__small">${esc(d.label)}</span><span class="sticker__big">${esc(v)}</span>`)
+);
+const drawings = about.offClock.map(
+  (o) => `<svg viewBox="0 0 50 50" width="56" height="56" fill="none" aria-hidden="true">${doodles[o.icon] ?? ""}</svg><span>${esc(o.label)}</span>`
+);
+// Mix them: a drawing after every other fact.
+const pile = facts.flatMap((f, i) => {
+  const drawing = i % 2 === 1 ? drawings.shift() : null;
+  return [`<li class="sticker">${f}</li>`, drawing && `<li class="sticker sticker--drawing">${drawing}</li>`];
+});
+$("#about-pile").innerHTML = `
+  <ul class="pile__list" aria-label="Education and interests">
+    <li class="sticker sticker--school"><span class="sticker__small">${esc(education.degree)}</span><span class="sticker__big">${esc(education.school)}</span></li>
+    ${pile.filter(Boolean).join("")}
+    ${drawings.map((d) => `<li class="sticker sticker--drawing">${d}</li>`).join("")}
+  </ul>`;
 
 // 6. Contact ------------------------------------------------------------------
 $("#contact-title").textContent = contact.heading;
@@ -186,6 +241,7 @@ $("#year").textContent = new Date().getFullYear();
 
 // Content is in place: show the page.
 document.documentElement.classList.remove("js-pending");
+playPath($(".quest"));
 
 // Sticky nav: highlight the section currently in view --------------------------
 const navLinks = [...document.querySelectorAll(".nav__links a")];

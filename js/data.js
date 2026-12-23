@@ -9,12 +9,11 @@ export const hero = {
   name: "Yoshna Agarwal",
   tagline: "I build practical AI.",
   intro:
-    "I'm a CS junior at [the University of Georgia] with a habit of taking on one more project. Right now that means leading a " +
-    "[Mastercard] capstone team, satellite research with [VIPR], helping run [Kappa Theta Pi] and finding sponsors for [UGA Hacks].",
+    "I'm a CS junior at [the University of Georgia] focused on AI. Right now I'm leading a " +
+    "[Mastercard] capstone team, doing satellite research with [VIPR], helping run [Kappa Theta Pi] and finding sponsors for [UGA Hacks].",
   status: "Open to AI/ML engineer, MLOps & forward-deployed roles · Graduating May 2027",
   // Photo: 4:5 portrait. Keep width/height in index.html in step if you change the ratio.
   photo: "assets/photo.webp",
-  photoNote: "hi, that's me!", // handwritten note under the photo
   photoAlt: "Yoshna Agarwal smiling outdoors on campus, wearing a dark blazer",
 };
 
@@ -62,35 +61,58 @@ export const projects = [
 ];
 
 // Skills, grouped. Taken from the resume.
+// A plain string is just listed. An object is clickable and shows where it was used:
+//   used: project titles, or an experience entry's `short` name
+//   how (optional): one plain sentence
+// Only add `used` where the resume or a project really shows it.
 export const skills = [
   {
     group: "Languages",
-    items: ["Python", "Java", "JavaScript", "C", "C++", "SQL", "HTML / CSS", "LaTeX"],
+    items: [
+      { name: "Python", used: ["Change Guardian", "FinScope", "Moodify", "VIPR", "Georgia Tech"] },
+      "Java",
+      "JavaScript",
+      "C",
+      "C++",
+      "SQL",
+      "HTML / CSS",
+      "LaTeX",
+    ],
   },
   {
     group: "AI / ML",
     items: [
       "PyTorch",
-      "scikit-learn",
-      "pandas",
-      "NumPy",
-      "Hugging Face",
-      "LLM agents",
-      "Tool calling",
-      "Fine-tuning",
-      "Evaluation",
-      "Embeddings",
+      { name: "scikit-learn", used: ["Change Guardian", "Moodify"] },
+      { name: "pandas", used: ["Moodify"] },
+      { name: "NumPy", used: ["VIPR"], how: "Part of the pipeline that simulates blur, sensor noise and lighting changes in drone images." },
+      { name: "Hugging Face", used: ["FinScope"] },
+      { name: "LLM agents", used: ["Change Guardian", "FinScope"], how: "One recommends rollbacks for a person to approve, the other writes cited stock research briefings." },
+      { name: "Tool calling", used: ["Change Guardian", "FinScope"], how: "Change Guardian's tools link metric anomalies to code changes and cite playbooks." },
+      { name: "Fine-tuning", used: ["FinScope"], how: "Fine-tuned DistilBERT for financial sentiment, reaching 0.845 macro-F1." },
+      { name: "Evaluation", used: ["FinScope"], how: "Built an evaluation harness with guardrail checks and an LLM judge. It caught a real output bug." },
+      { name: "Embeddings", used: ["Moodify"], how: "Sentence embeddings match a typed mood to songs." },
     ],
   },
   {
     group: "Backend & tools",
-    items: ["FastAPI", "REST APIs", "React", "Docker", "PostgreSQL", "Linux", "Git & GitHub", "Streamlit"],
+    items: [
+      "FastAPI",
+      "REST APIs",
+      "React",
+      { name: "Docker", used: ["FinScope"] },
+      { name: "PostgreSQL", used: ["Moodify"], how: "Stores each saved playlist." },
+      "Linux",
+      "Git & GitHub",
+      { name: "Streamlit", used: ["Change Guardian", "FinScope", "Moodify"] },
+    ],
   },
 ];
 
 // Experience: a simple timeline, shown in this order. summary: one or two sentences.
+// short (optional): the name skills use to link here.
 // note (optional): a short handwritten aside under the summary.
-// image (optional): a 16:9 photo shown under the summary, with imageAlt and an optional caption.
+// image (optional): a 3:2 photo shown under the summary, with imageAlt and an optional caption.
 export const experience = [
   {
     date: "Aug 2026 – Present",
@@ -107,6 +129,7 @@ export const experience = [
     date: "Current",
     role: "Researcher, AI-Enabled Small Satellites",
     org: "VIPR · University of Georgia",
+    short: "VIPR",
     summary:
       "Built a reproducible image-degradation pipeline to test how NeRF and Gaussian Splatting reconstructions hold up. Presented at the Georgia Space Grant Consortium.",
   },
@@ -114,6 +137,7 @@ export const experience = [
     date: "Aug 2023 – May 2024",
     role: "Machine Learning Intern",
     org: "Georgia Institute of Technology",
+    short: "Georgia Tech",
     summary:
       "Tested and debugged a physical robot platform in real time and optimized path-planning on a Jetson, improving resource use by 75%.",
   },
@@ -123,7 +147,6 @@ export const experience = [
     org: "Kappa Theta Pi Georgia",
     summary:
       "Oversee seven cabinet leads in a 100+ member chapter; launched an accountability system that raised committee productivity 80%. Building the chapter's self-hosted email.",
-    note: "yes, our own mail server. on purpose.",
   },
   {
     date: "May 2026 – Present",
@@ -135,20 +158,36 @@ export const experience = [
 
 export const about = {
   heading: "Always sidequesting.",
-  // The drawn path under the heading. The drawing has room for exactly four stops;
-  // the last one is shown as a hollow dot (what's next).
+  lead: "I learn by building things from scratch. If I want to understand a tool, I make a small version of it, break it, and rebuild it until it makes sense.",
+  // The playable path: drag the pickleball or pick a stop to read its story.
+  // The drawing has room for exactly four stops; the last one is "what's next".
+  // link (optional): { label, href } shown under the story.
+  pathHint: "drag the ball",
   path: [
-    { title: "Robot path-planning", detail: "Georgia Tech" },
-    { title: "Satellite imagery", detail: "VIPR at UGA" },
-    { title: "LLM agents", detail: "Capstone with Mastercard" },
-    { title: "What's next", detail: "Graduating May 2027" },
+    {
+      title: "Robot path-planning",
+      detail: "Georgia Tech",
+      story: "I tested and debugged a physical robot and optimized its path-planning on a Jetson, improving resource use by 75%.",
+    },
+    {
+      title: "Satellite imagery",
+      detail: "VIPR at UGA",
+      story: "I built a pipeline that degrades images step by step, to test how well NeRF and Gaussian Splatting reconstructions hold up.",
+    },
+    {
+      title: "LLM agents",
+      detail: "Capstone with Mastercard",
+      story: "I lead the team behind Change Guardian, which predicts risky deployments and recommends rollbacks for a person to approve.",
+    },
+    {
+      title: "What's next",
+      detail: "Graduating May 2027",
+      story: "I'm looking for AI/ML engineer, MLOps and forward-deployed roles.",
+      link: { label: "Get in touch", href: "#contact" },
+    },
   ],
-  paragraphs: [
-    "I learn by building things from scratch. If I want to understand a tool, I make a small version of it, break it, and rebuild it until it makes sense.",
-    "That habit has taken me from robot path-planning to satellite imagery to LLM agents. The thread is the same: get it working on real data, measure it honestly, then ship it.",
-  ],
-  // Small drawings under the text. icon: "pickleball", "travel", "reading" or "friends".
-  offClockTitle: "off the clock",
+  // The sticker pile: these drawings are mixed in with the education facts below.
+  // icon: "pickleball", "travel", "reading" or "friends".
   offClock: [
     { icon: "pickleball", label: "Pickleball" },
     { icon: "travel", label: "Traveling" },
@@ -157,6 +196,7 @@ export const about = {
   ],
 };
 
+// Shown as stickers in About. Use " · " in a value to split it into two stickers.
 export const education = {
   school: "University of Georgia",
   degree: "B.S. Computer Science",

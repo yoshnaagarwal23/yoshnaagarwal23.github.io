@@ -10,6 +10,7 @@ Personal portfolio for Yoshna Agarwal. Plain HTML, CSS and vanilla JS (ES module
 | `css/styles.css` | All styles. Color, type and spacing tokens are at the top in `:root` |
 | `js/data.js` | **All editable content**: hero (incl. photo path), projects, skills, experience, about, education, contact |
 | `js/main.js` | Renders `data.js` into the page and highlights the current nav link |
+| `js/about.js` | The draggable ball in About |
 | `assets/` | `photo.webp` (hero photo, 480×600), `resume.pdf`, and an optional `og-image.png` (1200×630) |
 | `assets/fonts/` | Self-hosted Bricolage Grotesque, Instrument Sans, Covered By Your Grace (Latin, woff2) |
 | `favicon.svg` | "YA" favicon |
@@ -19,11 +20,12 @@ Personal portfolio for Yoshna Agarwal. Plain HTML, CSS and vanilla JS (ES module
 Open `js/data.js` and edit the text.
 
 - **Projects:** copy one object in the `projects` array and change its fields. Each shows as a full-width card in list order. `status` is `"Shipped"` or `"In progress"` (the badge style follows it). A `repo` or `demo` URL shows a link; leave it as `""` to hide it.
-- **Experience photo:** any role can have `image` (16:9, 960×540 WebP is plenty), `imageAlt` and `caption`.
+- **Experience photo:** any role can have `image` (3:2, 1120×747 WebP is ideal), `imageAlt` and `caption`.
 - **Hero intro:** wrap a name in `[square brackets]` to highlight it.
-- **Handwritten notes:** `hero.photoNote`, and an optional `note` on any experience role. Keep them short and few.
-- **Off the clock:** `about.offClock`. Icons: `pickleball`, `travel`, `reading`, `friends`.
-- **Sidequest path:** edit the four stops in `about.path`. The last one is drawn as "what's next".
+- **Handwritten notes:** an optional `note` on any experience role. Keep them short, plain and few.
+- **Skills:** a plain string is just listed. `{ name, used, how }` makes it clickable; `used` takes project titles or an experience role's `short` name. Only link work that really used it.
+- **Stickers:** `education` facts plus `about.offClock` drawings. Icons: `pickleball`, `travel`, `reading`, `friends`.
+- **Sidequest path:** edit the four stops and their stories in `about.path`. It needs exactly four.
 - **Photo:** replace `assets/photo.webp` with a 4:5 portrait (800×1000 stays sharp on high-density screens). If you rename it, update `hero.photo` in `data.js` and the preload link in `index.html`.
 - **Resume:** replace `assets/resume.pdf`, keeping that exact filename.
 
