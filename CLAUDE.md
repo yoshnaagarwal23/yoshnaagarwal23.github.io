@@ -1,4 +1,4 @@
-Build my personal portfolio website. I'm Yoshna Agarwal, a junior CS student at the University of Georgia (AI emphasis, General Business minor, GPA 3.89, graduating May 2027), targeting AI/ML engineer, MLOps and forward-deployed engineer roles.
+Build my personal portfolio website. I'm Yoshna Agarwal, a junior CS student at the University of Georgia (AI emphasis, Business Administration minor, GPA 3.89, graduating May 2027), targeting AI/ML engineer, MLOps and forward-deployed engineer roles.
 
 ## Git & GitHub (strict)
 - I must be the ONLY contributor on GitHub. Never add Co-Authored-By, Claude-Session, or "Generated with Claude Code" lines to commits or PRs.

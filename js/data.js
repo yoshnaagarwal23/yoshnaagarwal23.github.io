@@ -202,7 +202,7 @@ export const education = {
   degree: "B.S. Computer Science",
   details: [
     { label: "Emphasis", value: "Artificial Intelligence" },
-    { label: "Minor", value: "General Business" },
+    { label: "Minor", value: "Business Administration" },
     { label: "Certificate", value: "Data Science & FinTech" },
     { label: "GPA", value: "3.89" },
     { label: "Honors", value: "Dean's List · Presidential Scholar" },
