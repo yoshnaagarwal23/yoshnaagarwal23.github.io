@@ -15,7 +15,7 @@ Chosen Dec 2026, replacing the navy "Midnight" palette. The user doesn't like a 
 - --bg: #1D1D1E (Charcoal) for the page; --surface: #282829 for the nav and secondary buttons; --border: #3D3D3E for borders and dividers, never text
 - --text: #EEECE9 for headings and body; --muted: #ADAAA6 for secondary text
 - --accent / --accent-text: #D29A62 (Caramel) for the name, large headings, links, handwritten notes and the primary button; --accent-hover: #E0B07E; --on-accent: #1D1D1E
-- The browns (keep these exact values: muted, neutral versions were tried and rejected as ugly, Dec 2026): --espresso #472A1C, --chestnut #7A3517, --cognac #99532A, --camel #CFA06D, with --cream #FFF5EC text (dark text on camel). Used for project cards (one brown each), the photo frame, the sidequest path and the contact band. The pickleball is the one exception: optic yellow #D3E04A, because in brown it looks like a cookie.
+- The browns (settled Dec 2026: brighter chestnut/cognac felt too bold, and greyer muted versions were rejected as ugly): --espresso #472A1C, --chestnut #673B27, --cognac #84583D, --camel #C9A177, with --cream #FFF5EC text (dark text on camel). Used for project cards (one brown each), the photo frame, the sidequest path and the contact band. The pickleball is the one exception: optic yellow #D3E04A, because in brown it looks like a cookie.
 
 ## Design
 - Fonts: Bricolage Grotesque (headings), Instrument Sans (body, labels, tags), Covered By Your Grace (short handwritten notes only, used sparingly). Self-hosted in assets/fonts/ (Latin subset, variable woff2) and preloaded with font-display: optional.
