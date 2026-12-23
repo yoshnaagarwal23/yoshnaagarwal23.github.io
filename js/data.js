@@ -26,9 +26,9 @@ export const projects = [
     title: "Change Guardian",
     status: "Built",
     summary:
-      "Built with Mastercard engineers: an agentic AI system that predicts deployment risk, detects incidents and recommends rollbacks for human approval.",
-    tags: ["Python", "scikit-learn", "LLM tool calling", "Streamlit"],
-    repo: "",
+      "Built for Mastercard Business Operations: an AI agent that groups related alerts into one incident, finds the likely cause and drafts a ticket for an engineer to approve.",
+    tags: ["Python", "PyTorch", "FastAPI", "scikit-learn", "Streamlit"],
+    repo: "https://github.com/yoshnaagarwal23/change-guardian",
     demo: "",
   },
   {
@@ -37,7 +37,7 @@ export const projects = [
     summary:
       "A public AI agent that writes cited stock research briefings from live market data. Its fine-tuned sentiment model scores 0.839 macro-F1 vs 0.760 for a general LLM.",
     tags: ["Python", "DistilBERT", "Anthropic API", "Docker"],
-    repo: "",
+    repo: "https://github.com/yoshnaagarwal23/finscope",
     demo: "",
   },
   {
@@ -82,13 +82,13 @@ export const skills = [
   {
     group: "AI / ML",
     items: [
-      "PyTorch",
+      { name: "PyTorch", used: ["Change Guardian", "FinScope"], how: "Change Guardian uses it to fine-tune a small local language model. FinScope runs its sentiment model on it." },
       { name: "scikit-learn", used: ["Change Guardian", "Moodify"] },
       { name: "pandas", used: ["Moodify"] },
       { name: "NumPy", used: ["VIPR"], how: "Part of the pipeline that simulates blur, sensor noise and lighting changes in drone images." },
       { name: "Hugging Face", used: ["FinScope"] },
-      { name: "LLM agents", used: ["Change Guardian", "FinScope"], how: "One recommends rollbacks for a person to approve, the other writes cited stock research briefings." },
-      { name: "Tool calling", used: ["Change Guardian", "FinScope"], how: "Change Guardian's tools link metric anomalies to code changes and cite playbooks." },
+      { name: "LLM agents", used: ["Change Guardian", "FinScope"], how: "One triages incidents for an engineer to approve, the other writes cited stock research briefings." },
+      { name: "Tool calling", used: ["FinScope"], how: "The agent calls tools to fetch live stock data and recent news before it writes." },
       { name: "Fine-tuning", used: ["FinScope"], how: "Fine-tuned DistilBERT for financial sentiment, reaching 0.845 macro-F1." },
       { name: "Evaluation", used: ["FinScope"], how: "Built an evaluation harness with guardrail checks and an LLM judge. It caught a real output bug." },
       { name: "Embeddings", used: ["Moodify"], how: "Sentence embeddings match a typed mood to songs." },
@@ -97,7 +97,7 @@ export const skills = [
   {
     group: "Backend & tools",
     items: [
-      "FastAPI",
+      { name: "FastAPI", used: ["Change Guardian"], how: "Serves incident triage, engineer decisions and the audit log." },
       "REST APIs",
       "React",
       { name: "Docker", used: ["FinScope"] },
@@ -119,7 +119,7 @@ export const experience = [
     role: "FinTech Consultant & Project Lead",
     org: "Mastercard × UGA FinTech Capstone",
     summary:
-      "Built Change Guardian, an agentic AI system that predicts deployment risk, detects incidents and recommends rollbacks with human approval. Lead a 5-person team and own Governance, Risk & Compliance.",
+      "Built Change Guardian, an AI agent that groups related alerts into one incident, finds the likely cause and drafts a ticket for an engineer to approve. Lead a 5-person team and own Governance, Risk & Compliance.",
     image: "assets/mastercard-team.webp",
     imageAlt:
       "Yoshna and her capstone team standing in front of a projected title slide that reads AI Implementation Market Analysis, UGA FinTech Capstone × Mastercard Business Operations, Fall 2026.",
@@ -177,7 +177,7 @@ export const about = {
     {
       title: "LLM agents",
       detail: "Capstone with Mastercard",
-      story: "I lead the team behind Change Guardian, which predicts risky deployments and recommends rollbacks for a person to approve.",
+      story: "I lead the team behind Change Guardian, which turns a flood of alerts into one incident and drafts the ticket for an engineer to approve.",
     },
     {
       title: "What's next",
