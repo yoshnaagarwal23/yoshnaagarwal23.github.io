@@ -20,7 +20,8 @@ export const hero = {
 // Projects: one full-width card each, shown in this order.
 // status: "Shipped", "Built" or "In progress" (shipped/built get a solid dot, in progress a hollow one).
 // Keep each summary to about two lines.
-// repo / demo: optional URLs. Leave as "" to hide the link.
+// repo: optional URL. Makes the whole card open it. demo: optional URL, shown as a "Live demo" link.
+// Leave either as "" for none.
 export const projects = [
   {
     title: "Change Guardian",

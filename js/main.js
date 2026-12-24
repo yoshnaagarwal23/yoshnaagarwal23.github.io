@@ -44,25 +44,27 @@ if (hero.photo) {
 }
 
 // 2. Projects -----------------------------------------------------------------
-const projectLinks = (p) => {
-  const links = [
-    p.demo && `<a href="${esc(p.demo)}"${newTab(p.demo)}>Live demo &nearr;<span class="visually-hidden"> of ${esc(p.title)}</span>${newTabHint(p.demo)}</a>`,
-    p.repo && `<a href="${esc(p.repo)}"${newTab(p.repo)}>Code &nearr;<span class="visually-hidden"> for ${esc(p.title)}</span>${newTabHint(p.repo)}</a>`,
-  ].filter(Boolean);
-  return links.length ? `<p class="card__links">${links.join("")}</p>` : "";
-};
+// A project with a repo links from its title, and CSS stretches that link over the whole card.
+const projectTitle = (p) =>
+  p.repo
+    ? `<a class="card__link" href="${esc(p.repo)}"${newTab(p.repo)}>${esc(p.title)}<span class="card__arrow" aria-hidden="true"> &nearr;</span><span class="visually-hidden"> on GitHub</span>${newTabHint(p.repo)}</a>`
+    : esc(p.title);
+const demoLink = (p) =>
+  p.demo
+    ? `<p class="card__links"><a href="${esc(p.demo)}"${newTab(p.demo)}>Live demo &nearr;<span class="visually-hidden"> of ${esc(p.title)}</span>${newTabHint(p.demo)}</a></p>`
+    : "";
 
 $("#project-list").innerHTML = projects
   .map(
     (p) => `
       <li class="card" id="${idFor(p.title)}">
         <div class="card__top">
-          <h3 class="card__title">${esc(p.title)}</h3>
+          <h3 class="card__title">${projectTitle(p)}</h3>
           ${badge(p.status)}
         </div>
         <p class="card__summary">${esc(p.summary)}</p>
         ${tagList(p.tags)}
-        ${projectLinks(p)}
+        ${demoLink(p)}
       </li>`
   )
   .join("");

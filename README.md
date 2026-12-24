@@ -19,7 +19,7 @@ Personal portfolio for Yoshna Agarwal. Plain HTML, CSS and vanilla JS (ES module
 
 Open `js/data.js` and edit the text.
 
-- **Projects:** copy one object in the `projects` array and change its fields. Each shows as a full-width card in list order. `status` is `"Shipped"` or `"In progress"` (the badge style follows it). A `repo` or `demo` URL shows a link; leave it as `""` to hide it.
+- **Projects:** copy one object in the `projects` array and change its fields. Each shows as a full-width card in list order. `status` is `"Shipped"` or `"In progress"` (the badge style follows it). A `repo` URL makes the whole card open it; a `demo` URL shows a "Live demo" link. Leave either as `""` for none.
 - **Experience photo:** any role can have `image` (3:2, 1120×747 WebP is ideal), `imageAlt` and `caption`.
 - **Hero intro:** wrap a name in `[square brackets]` to highlight it.
 - **Handwritten notes:** an optional `note` on any experience role. Keep them short, plain and few.
